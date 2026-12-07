@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Информатика, 11 класс — Контрольная работа № 1 по теме «Информационное моделирование» (07.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1e3a8a;
+      --primary-mid: #1d4ed8;
+      --primary-light: #dbeafe;
+      --secondary: #0f766e;
+      --secondary-light: #ccfbf1;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --purple: #6d28d9;
+      --purple-light: #ede9fe;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #4c1d95 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(20px, 3.9vw, 27px);
+      line-height: 1.28;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #1d4ed8, #6d28d9);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 52px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary-mid);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary-mid);
+    }
+
+    .tab-btn.done {
+      border-color: #93c5fd;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary-mid);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary-mid);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary-mid);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    td.center, th.center {
+      text-align: center;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    table.matrix-tbl th, table.matrix-tbl td {
+      text-align: center;
+      padding: 7px 9px;
+      min-width: 38px;
+    }
+
+    table.matrix-tbl td.diag {
+      background: #e2e8f0;
+      color: #64748b;
+    }
+
+    /* SVG & Layout */
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 740px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .db-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 10px 0;
+    }
+
+    @media (max-width: 740px) {
+      .db-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary-mid);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Warmup Trainers */
+    .sort-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1 1 240px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary-mid);
+      border-color: var(--primary-mid);
+      color: #ffffff;
+    }
+
+    .seq-pool, .seq-result {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .seq-btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seq-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .seq-selected-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary-mid);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Control Work Tasks */
+    .cw-task {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: var(--surface-alt);
+    }
+
+    .cw-task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .task-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .task-tag.pro {
+      background: var(--purple-light);
+      color: var(--purple);
+    }
+
+    .cw-task h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-mid);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Result Protocol */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary-mid);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 560px) {
+      .protocol-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .proto-cell {
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+    }
+
+    .proto-ok { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .proto-err { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Информатика</span>
+        <span class="badge">11 класс</span>
+        <span class="badge">Дата создания: 07.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Контрольная работа № 1 по теме «Информационное моделирование»</h1>
+      <p class="lesson-subtitle">Итоговый интерактивный модуль (подготовка к ЕГЭ): экспресс-повторение, тренировочный допуск и контрольная работа из 10 разноуровневых заданий с автоматическим протоколом оценки.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Экспресс-справочник и ментальная карта</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Повторение</span>
+        <small>Ментальная карта (7 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Допуск к КР</span>
+        <small>2 мини-тренажёра (8 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. КР: Часть 1</span>
+        <small>Задания 1–5 (12 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. КР: Часть 2 и Итог</span>
+        <small>Задачи 6–10 + Оценка (18 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Ментальная карта раздела «Информационное моделирование»</h2>
+        <p>Перед началом контрольной работы повторите 4 ключевых блока темы, которые проверяются как на итоговом зачёте 11 класса, так и в заданиях ЕГЭ по информатике (№ 1, 3, 4, 13, 18, 19–21).</p>
+
+        <!-- SVG Mind Map -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Ментальная карта темы Информационное моделирование">
+            <rect x="195" y="10" width="370" height="48" rx="12" fill="#1e3a8a"/>
+            <text x="380" y="32" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">ИНФОРМАЦИОННОЕ МОДЕЛИРОВАНИЕ</text>
+            <text x="380" y="49" text-anchor="middle" fill="#dbeafe" font-size="12">обобщение перед Контрольной работой № 1</text>
+
+            <line x1="270" y1="58" x2="105" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="345" y1="58" x2="290" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="415" y1="58" x2="475" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="490" y1="58" x2="655" y2="96" stroke="#64748b" stroke-width="2.2"/>
+
+            <rect x="20" y="96" width="170" height="44" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="105" y="123" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Основы и этапы</text>
+
+            <rect x="205" y="96" width="170" height="44" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="290" y="123" text-anchor="middle" fill="#115e59" font-size="14" font-weight="bold">Графы и деревья</text>
+
+            <rect x="390" y="96" width="170" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="475" y="123" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Реляционные БД</text>
+
+            <rect x="575" y="96" width="165" height="44" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+            <text x="657" y="123" text-anchor="middle" fill="#4c1d95" font-size="14" font-weight="bold">Таблицы и игры</text>
+
+            <text x="105" y="164" text-anchor="middle" fill="#334155" font-size="12">• Формализация</text>
+            <text x="105" y="182" text-anchor="middle" fill="#334155" font-size="12">• Адекватность</text>
+            <text x="105" y="200" text-anchor="middle" fill="#334155" font-size="12">• 5 этапов моделирования</text>
+
+            <text x="290" y="164" text-anchor="middle" fill="#334155" font-size="12">• Матрицы весов (№ 1)</text>
+            <text x="290" y="182" text-anchor="middle" fill="#334155" font-size="12">• Пути в DAG (№ 13)</text>
+            <text x="290" y="200" text-anchor="middle" fill="#334155" font-size="12">• Дерево Фано (№ 4)</text>
+
+            <text x="475" y="164" text-anchor="middle" fill="#334155" font-size="12">• Запись / Поле</text>
+            <text x="475" y="182" text-anchor="middle" fill="#334155" font-size="12">• Первичный ключ (ID)</text>
+            <text x="475" y="200" text-anchor="middle" fill="#334155" font-size="12">• Запросы и связи (№ 3)</text>
+
+            <text x="657" y="164" text-anchor="middle" fill="#334155" font-size="12">• Ссылки $A$1 в ЭТ</text>
+            <text x="657" y="182" text-anchor="middle" fill="#334155" font-size="12">• Обратная индукция</text>
+            <text x="657" y="200" text-anchor="middle" fill="#334155" font-size="12">• Дерево игр (№ 19–21)</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Экспресс-конспект:</strong> нажимайте на карточки ниже, чтобы освежить формулы и определения перед выполнением работы.
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Формализация и адекватность</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Классификация моделей</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Графы, матрицы и ДП в DAG</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Деревья и условие Фано</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>5. Реляционные базы данных</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>6. Электронные таблицы и игры</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Шпаргалка формул и критерии оценивания Контрольной работы № 1</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Раздел / Критерий</th>
+                <th>Ключевая формула или правило</th>
+                <th>Шкала оценивания КР (10 заданий)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Деревья и графы</strong></td>
+                <td>Дерево: <code>|E| = |V| &minus; 1</code>; сумма степеней: <code>&sum; deg(v) = 2|E|</code>; пути в DAG: <code>K(v) = &sum; K(u)</code></td>
+                <td><strong>9–10 баллов (90–100%)</strong> &rarr; Оценка <strong>«5»</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Префиксные коды</strong></td>
+                <td>Условие Фано: коды размещаются строго в <strong>листьях</strong> двоичного дерева (ни один код не начало другого)</td>
+                <td><strong>7–8 баллов (70–89%)</strong> &rarr; Оценка <strong>«4»</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Реляционные БД и ЭТ</strong></td>
+                <td>Строка = запись, столбец = поле; первичный ключ уникален; <code>$A$1</code> — абсолютная ссылка при копировании</td>
+                <td><strong>5–6 баллов (50–69%)</strong> &rarr; Оценка <strong>«3»</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Дерево игр (19–21)</strong></td>
+                <td><strong>В</strong> — есть ход в П (или победу); <strong>П</strong> — все ходы ведут в В соперника</td>
+                <td><strong>0–4 балла (0–49%)</strong> &rarr; Оценка <strong>«2»</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Тренировочный допуск &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <!-- Warmup 1 -->
+      <div class="card">
+        <h2>Допуск 1. Классификация моделей по форме представления</h2>
+        <p>Быстрая разминка перед контрольной: распределите 6 примеров моделей по их типу (оценка за разминку фиксируется отдельно в протоколе):</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить классификацию</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Warmup 2 -->
+      <div class="card">
+        <h2>Допуск 2. Последовательность этапов компьютерного моделирования</h2>
+        <p>Выстройте 5 этапов создания и исследования компьютерной модели в правильном порядке:</p>
+        <div class="seq-pool" id="seqPool"></div>
+        <h3>Выбранная последовательность:</h3>
+        <div class="seq-result" id="seqResult">
+          <p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одного этапа. Нажмите на первый шаг выше.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+          <button class="btn btn-primary" onclick="checkSeqTask()">Проверить порядок этапов</button>
+          <button class="btn btn-secondary" onclick="resetSeqTask()">Сбросить</button>
+        </div>
+        <div class="feedback-box" id="seqFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к справочнику</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Начать Контрольную работу № 1 (Часть 1) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3: CONTROL WORK PART 1 (Tasks 1-5) -->
+    <section class="stage-panel" id="stage-3">
+      <div class="card">
+        <h2>Контрольная работа № 1 — Часть 1 (Базовый блок: задания 1–5)</h2>
+        <p>Укажите свои данные (они попадут в итоговый протокол оценки), выполните задания 1–5 и перейдите к Части 2 (расчётные задачи 6–10). Итоговая проверка всех 10 заданий выполняется в конце Части 2.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика:</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Смирнов Александр">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="11 класс">
+          </div>
+        </div>
+
+        <div id="part1Container"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к допуску</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к Части 2 (Задачи 6–10 и оценка) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4: CONTROL WORK PART 2 (Tasks 6-10) + PROTOCOL -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Контрольная работа № 1 — Часть 2 (Профильный расчётный блок: задачи 6–10)</h2>
+        <p>Решите 5 практических задач моделирования (введите точные числовые ответы). После нажатия кнопки <strong>«Завершить контрольную работу»</strong> система проверит все 10 заданий (Часть 1 + Часть 2) и сформирует протокол с отметкой.</p>
+
+        <!-- Task 6: Graph & Matrix -->
+        <div class="cw-task" id="cw_block_5">
+          <div class="cw-task-header">
+            <span class="task-tag pro">Задание 6 &bull; Графовая модель и весовая матрица (ЕГЭ № 1)</span>
+            <span class="task-tag">1 балл</span>
+          </div>
+          <h4>На рисунке изображена схема дорог между пунктами А–Е, а в таблице — длины этих дорог в километрах (нумерация П1–П6 не связана с буквами). Определите длину <strong>кратчайшего пути</strong> из пункта <strong>А</strong> в пункт <strong>Е</strong>.</h4>
+
+          <div class="split-grid">
+            <div class="table-wrap" style="margin-top: 0;">
+              <table class="matrix-tbl">
+                <thead>
+                  <tr><th>Пункт</th><th>П1</th><th>П2</th><th>П3</th><th>П4</th><th>П5</th><th>П6</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>П1</th><td class="diag">&mdash;</td><td></td><td>5</td><td></td><td></td><td>9</td></tr>
+                  <tr><th>П2</th><td></td><td class="diag">&mdash;</td><td></td><td>4</td><td>10</td><td>6</td></tr>
+                  <tr><th>П3</th><td>5</td><td></td><td class="diag">&mdash;</td><td></td><td>3</td><td></td></tr>
+                  <tr><th>П4</th><td></td><td>4</td><td></td><td class="diag">&mdash;</td><td></td><td>7</td></tr>
+                  <tr><th>П5</th><td></td><td>10</td><td>3</td><td></td><td class="diag">&mdash;</td><td>8</td></tr>
+                  <tr><th>П6</th><td>9</td><td>6</td><td></td><td>7</td><td>8</td><td class="diag">&mdash;</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="svg-stage" style="margin: 0;">
+              <svg viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="Схема дорог А-Е для задания 6">
+                <line x1="55" y1="110" x2="145" y2="52" stroke="#475569" stroke-width="2.5"/>
+                <line x1="55" y1="110" x2="145" y2="170" stroke="#475569" stroke-width="2.5"/>
+                <line x1="145" y1="52" x2="145" y2="170" stroke="#475569" stroke-width="2.5"/>
+                <line x1="145" y1="52" x2="245" y2="48" stroke="#475569" stroke-width="2.5"/>
+                <line x1="145" y1="52" x2="235" y2="165" stroke="#475569" stroke-width="2.5"/>
+                <line x1="145" y1="170" x2="235" y2="165" stroke="#475569" stroke-width="2.5"/>
+                <line x1="245" y1="48" x2="310" y2="115" stroke="#475569" stroke-width="2.5"/>
+                <line x1="235" y1="165" x2="310" y2="115" stroke="#475569" stroke-width="2.5"/>
+
+                <circle cx="55" cy="110" r="18" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/><text x="55" y="115" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">А</text>
+                <circle cx="145" cy="52" r="18" fill="#fef3c7" stroke="#b45309" stroke-width="2.4"/><text x="145" y="57" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Б</text>
+                <circle cx="245" cy="48" r="18" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/><text x="245" y="53" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">В</text>
+                <circle cx="145" cy="170" r="18" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/><text x="145" y="175" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Г</text>
+                <circle cx="235" cy="165" r="18" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/><text x="235" y="170" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Д</text>
+                <circle cx="310" cy="115" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/><text x="310" y="120" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Е</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="calc-field" style="max-width: 300px;">
+            <label for="cw_num_5">Ваш ответ (длина кратчайшего пути А &rarr; Е, км):</label>
+            <input type="text" id="cw_num_5" class="text-input" placeholder="Введите число">
+          </div>
+          <div class="q-explain" id="cw_exp_5"></div>
+        </div>
+
+        <!-- Task 7: DAG Path Counting -->
+        <div class="cw-task" id="cw_block_6">
+          <div class="cw-task-header">
+            <span class="task-tag pro">Задание 7 &bull; Ориентированный ациклический граф (ЕГЭ № 13)</span>
+            <span class="task-tag">1 балл</span>
+          </div>
+          <h4>Сколько существует различных путей из города <strong>А</strong> в город <strong>И</strong>, <strong>проходящих через город Е</strong>, но <strong>НЕ проходящих через город Д</strong>?</h4>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 700 215" width="700" height="215" role="img" aria-label="Ориентированный граф А-И для задания 7">
+              <defs>
+                <marker id="arr7" markerWidth="9" markerHeight="9" refX="21" refY="3.5" orient="auto">
+                  <polygon points="0 0, 8 3.5, 0 7" fill="#334155"/>
+                </marker>
+              </defs>
+              <line x1="58" y1="108" x2="170" y2="42" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+              <line x1="58" y1="108" x2="205" y2="108" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+              <line x1="58" y1="108" x2="170" y2="174" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+
+              <line x1="170" y1="42" x2="205" y2="108" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+              <line x1="170" y1="42" x2="360" y2="42" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+
+              <line x1="170" y1="174" x2="320" y2="174" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+
+              <line x1="205" y1="108" x2="360" y2="42" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+              <line x1="205" y1="108" x2="425" y2="108" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+              <line x1="205" y1="108" x2="320" y2="174" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+
+              <line x1="320" y1="174" x2="425" y2="108" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+              <line x1="320" y1="174" x2="640" y2="108" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+
+              <line x1="360" y1="42" x2="530" y2="48" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+
+              <line x1="425" y1="108" x2="360" y2="42" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+              <line x1="425" y1="108" x2="530" y2="48" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+              <line x1="425" y1="108" x2="640" y2="108" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+
+              <line x1="530" y1="48" x2="640" y2="108" stroke="#334155" stroke-width="2" marker-end="url(#arr7)"/>
+
+              <circle cx="58" cy="108" r="18" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/><text x="58" y="113" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">А</text>
+              <circle cx="170" cy="42" r="18" fill="#ffffff" stroke="#334155" stroke-width="2"/><text x="170" y="47" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">Б</text>
+              <circle cx="205" cy="108" r="18" fill="#ffffff" stroke="#334155" stroke-width="2"/><text x="205" y="113" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">В</text>
+              <circle cx="170" cy="174" r="18" fill="#ffffff" stroke="#334155" stroke-width="2"/><text x="170" y="179" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">Г</text>
+              <circle cx="360" cy="42" r="18" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/><text x="360" y="47" text-anchor="middle" fill="#991b1b" font-size="14" font-weight="bold">Д</text>
+              <circle cx="320" cy="174" r="18" fill="#ffffff" stroke="#334155" stroke-width="2"/><text x="320" y="179" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">Ж</text>
+              <circle cx="425" cy="108" r="18" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4"/><text x="425" y="113" text-anchor="middle" fill="#115e59" font-size="14" font-weight="bold">Е</text>
+              <circle cx="530" cy="48" r="18" fill="#ffffff" stroke="#334155" stroke-width="2"/><text x="530" y="53" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">З</text>
+              <circle cx="640" cy="108" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/><text x="640" y="113" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">И</text>
+            </svg>
+          </div>
+
+          <div class="calc-field" style="max-width: 300px;">
+            <label for="cw_num_6">Ваш ответ (количество путей):</label>
+            <input type="text" id="cw_num_6" class="text-input" placeholder="Введите число">
+          </div>
+          <div class="q-explain" id="cw_exp_6"></div>
+        </div>
+
+        <!-- Task 8: Relational Database -->
+        <div class="cw-task" id="cw_block_7">
+          <div class="cw-task-header">
+            <span class="task-tag pro">Задание 8 &bull; Реляционная база данных (ЕГЭ № 3)</span>
+            <span class="task-tag">1 балл</span>
+          </div>
+          <h4>Даны две связанные таблицы реляционной БД («Ученики» и «Проекты»). Найдите <strong>суммарный балл</strong> проектов всех учеников <strong>11 класса</strong> профиля <strong>«Технический»</strong>, набравших <strong>строго более 80 баллов</strong>.</h4>
+
+          <div class="db-grid">
+            <div class="table-wrap" style="margin-top: 0;">
+              <table>
+                <thead><tr><th colspan="4">Таблица 1: Ученики</th></tr><tr><th>ID</th><th>Фамилия</th><th>Класс</th><th>Профиль</th></tr></thead>
+                <tbody>
+                  <tr><td class="center">1</td><td>Иванов</td><td class="center">11</td><td>Технический</td></tr>
+                  <tr><td class="center">2</td><td>Петрова</td><td class="center">10</td><td>Естественный</td></tr>
+                  <tr><td class="center">3</td><td>Сидоров</td><td class="center">11</td><td>Технический</td></tr>
+                  <tr><td class="center">4</td><td>Козлова</td><td class="center">11</td><td>Соц.-экон.</td></tr>
+                  <tr><td class="center">5</td><td>Морозов</td><td class="center">10</td><td>Технический</td></tr>
+                  <tr><td class="center">6</td><td>Волкова</td><td class="center">11</td><td>Технический</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-wrap" style="margin-top: 0;">
+              <table>
+                <thead><tr><th colspan="3">Таблица 2: Проекты</th></tr><tr><th>ID_ученика</th><th>Баллы</th><th>Направление</th></tr></thead>
+                <tbody>
+                  <tr><td class="center">1</td><td class="center">88</td><td>3D-моделирование</td></tr>
+                  <tr><td class="center">2</td><td class="center">92</td><td>Биоинформатика</td></tr>
+                  <tr><td class="center">3</td><td class="center">74</td><td>Базы данных</td></tr>
+                  <tr><td class="center">4</td><td class="center">95</td><td>Экономика</td></tr>
+                  <tr><td class="center">5</td><td class="center">86</td><td>Робототехника</td></tr>
+                  <tr><td class="center">6</td><td class="center">91</td><td>Нейросети</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="calc-field" style="max-width: 300px;">
+            <label for="cw_num_7">Ваш ответ (сумма баллов):</label>
+            <input type="text" id="cw_num_7" class="text-input" placeholder="Введите число">
+          </div>
+          <div class="q-explain" id="cw_exp_7"></div>
+        </div>
+
+        <!-- Task 9: Spreadsheet Mathematical Model -->
+        <div class="cw-task" id="cw_block_8">
+          <div class="cw-task-header">
+            <span class="task-tag pro">Задание 9 &bull; Табличная математическая модель (ЭТ)</span>
+            <span class="task-tag">1 балл</span>
+          </div>
+          <h4>Дан фрагмент электронной таблицы. В ячейку <strong>C1</strong> записали формулу <code>=$A$1+B1*2</code> и скопировали её вниз в ячейки <strong>C2</strong> и <strong>C3</strong>. Затем в ячейку <strong>D1</strong> записали формулу <code>=СУММ(C1:C3)</code>. Какое число появится в ячейке <strong>D1</strong>?</h4>
+
+          <div class="table-wrap" style="max-width: 480px; margin-bottom: 12px;">
+            <table class="matrix-tbl">
+              <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+              <tbody>
+                <tr><th>1</th><td>10</td><td>4</td><td><code>=$A$1+B1*2</code></td><td><code>=СУММ(C1:C3)</code></td></tr>
+                <tr><th>2</th><td>5</td><td>6</td><td><em>(копия)</em></td><td></td></tr>
+                <tr><th>3</th><td>8</td><td>2</td><td><em>(копия)</em></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="calc-field" style="max-width: 300px;">
+            <label for="cw_num_8">Ваш ответ (значение в ячейке D1):</label>
+            <input type="text" id="cw_num_8" class="text-input" placeholder="Введите число">
+          </div>
+          <div class="q-explain" id="cw_exp_8"></div>
+        </div>
+
+        <!-- Task 10: Game Tree -->
+        <div class="cw-task" id="cw_block_9">
+          <div class="cw-task-header">
+            <span class="task-tag pro">Задание 10 &bull; Дерево решений для игровой модели (ЕГЭ № 21)</span>
+            <span class="task-tag">1 балл</span>
+          </div>
+          <h4>Петя (ходит первым) и Ваня играют в игру с одной кучей камней (<code>1 &le; S &le; 30</code>). За один ход можно добавить <strong>+1</strong> камень или умножить количество камней на <strong>&times;2</strong>. Побеждает игрок, после хода которого в куче станет <strong>не менее 31 камня</strong>. Найдите значение <strong>S</strong>, при котором Ваня имеет выигрышную стратегию, позволяющую выиграть 1-м или 2-м ходом (позиция <strong>П2</strong>), но не имеет стратегии гарантированной победы за 1 ход.</h4>
+
+          <div class="calc-field" style="max-width: 300px;">
+            <label for="cw_num_9">Ваш ответ (значение S):</label>
+            <input type="text" id="cw_num_9" class="text-input" placeholder="Введите число">
+          </div>
+          <div class="q-explain" id="cw_exp_9"></div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+          <button class="btn btn-success" onclick="gradeControlWork()">Завершить контрольную работу и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetControlWork()">Сбросить все ответы КР</button>
+        </div>
+
+        <!-- Final Result Protocol -->
+        <div class="result-card" id="resultCard">
+          <h2>Протокол Контрольной работы № 1</h2>
+          <p><strong>Предмет:</strong> Информатика &bull; <span id="resClass">11 класс</span></p>
+          <p><strong>Тема:</strong> Контрольная работа № 1 по теме «Информационное моделирование»</p>
+          <p><strong>Дата создания урока:</strong> 07.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0;">
+          <p><strong>Тренировочный допуск (Этап 2):</strong> <span id="resWarmupStatus">0 из 2 тренажёров</span></p>
+          <p><strong>Итог Контрольной работы № 1:</strong> <span id="resScoreText">0 из 10 баллов (0%)</span></p>
+
+          <div class="protocol-grid" id="protocolGrid"></div>
+
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Совет: сделайте скриншот этого протокола и отправьте преподавателю для выставления оценки в журнал. Подробный разбор ошибок отображён под каждым заданием в Части 1 и Части 2.</p>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="goToStage(3)">Посмотреть разбор Части 1</button>
+            <button class="btn btn-secondary" onclick="resetControlWork()">Пройти работу заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к Части 1 (Задания 1–5)</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Navigation
+    const stageTitles = {
+      1: "Этап 1 из 4: Экспресс-справочник и ментальная карта",
+      2: "Этап 2 из 4: Тренировочный допуск перед контрольной (2 тренажёра)",
+      3: "Этап 3 из 4: Контрольная работа № 1 — Часть 1 (Задания 1–5)",
+      4: "Этап 4 из 4: Контрольная работа № 1 — Часть 2 (Задачи 6–10) и протокол"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        var s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Data
+    const mindNodesData = [
+      {
+        title: "1. Формализация и адекватность модели",
+        body: "<p><strong>Моделирование</strong> — метод познания, состоящий в создании и исследовании моделей, отражающих существенные для цели исследования свойства объекта-оригинала.</p><ul><li><strong>Формализация</strong> — процесс построения информационной модели с помощью формального языка (формул, таблиц, графов, алгоритмов, кода).</li><li><strong>Адекватность модели</strong> — степень соответствия результатов моделирования реальному поведению объекта в рамках поставленной задачи.</li></ul>"
+      },
+      {
+        title: "2. Классификация моделей",
+        body: "<ul><li><strong>По способу представления:</strong> материальные (натурные — глобус, макет здания) и информационные (вербальные, математические, табличные, графовые, алгоритмические).</li><li><strong>По фактору времени:</strong> статические (описывают состояние в фиксированный момент, например, карта дорог) и динамические (описывают изменение во времени — траектория полёта, рост популяции).</li></ul>"
+      },
+      {
+        title: "3. Графы, весовые матрицы и ДП в ациклическом графе",
+        body: "<ul><li><strong>Степень вершины</strong> в матрице смежности равна числу непустых ячеек в её строке.</li><li><strong>Ориентированный ациклический граф (DAG):</strong> число путей <code>K(v) = &sum; K(u)</code> по всем входящим дугам; для прохождения через вершину X перемножаем <code>K(А&rarr;X) &times; K(X&rarr;Z)</code>, для обхода вершины Y полагаем <code>K(Y) = 0</code>.</li></ul>"
+      },
+      {
+        title: "4. Деревья и прямое условие Фано",
+        body: "<p><strong>Дерево</strong> — связный граф без циклов (<code>|E| = |V| &minus; 1</code>).</p><ul><li>В задачах кодирования (ЕГЭ № 4) используют двоичное дерево: чтобы выполнялось <strong>прямое условие Фано</strong> (ни один код не является началом другого), все кодовые слова должны располагаться строго в <strong>листьях</strong> дерева.</li></ul>"
+      },
+      {
+        title: "5. Реляционные базы данных (табличные модели)",
+        body: "<ul><li><strong>Строка</strong> таблицы называется <strong>записью</strong> (описывает один объект), <strong>столбец</strong> — <strong>полем</strong> (одно свойство).</li><li><strong>Первичный ключ (ID)</strong> — поле или набор полей, однозначно идентифицирующих каждую запись (значения не могут повторяться и быть пустыми).</li><li>Связи между таблицами (обычно <code>1 : &infin;</code>) строятся по совпадению первичного и внешнего ключей.</li></ul>"
+      },
+      {
+        title: "6. Табличные модели (ЭТ) и деревья игровых стратегий",
+        body: "<ul><li><strong>Ссылки в электронных таблицах:</strong> относительная (<code>B1</code>) меняется при копировании; абсолютная (<code>$A$1</code>) фиксирует и столбец, и строку; смешанная (<code>$A1</code> или <code>A$1</code>) фиксирует одну координату.</li><li><strong>Обратная индукция в дереве игр:</strong> позиция <strong>В</strong> имеет хотя бы один ход в П или победу; из позиции <strong>П</strong> все ходы ведут в В соперника.</li></ul>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) btnEl.classList.add('selected');
+      var item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2 — Warmup 1: Classification
+    const sortItemsData = [
+      { id: 0, text: "Уменьшенная пластиковая копия самолёта для испытаний в аэродинамической трубе", type: "mat" },
+      { id: 1, text: "Схема линий метрополитена с указанием станций пересадок", type: "graph" },
+      { id: 2, text: "Расписание движения пригородных поездов (номер, станция, время)", type: "tab" },
+      { id: 3, text: "Формула закона всемирного тяготения F = G·(m1·m2)/r²", type: "math" },
+      { id: 4, text: "Генеалогическое древо династии с указанием родственных связей", type: "graph" },
+      { id: 5, text: "Реляционная таблица учёта товаров на складе (артикул, цена, остаток)", type: "tab" }
+    ];
+    const userSortAnswers = {};
+    let warmupSolved = [false, false];
+
+    function renderSortTask() {
+      var container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="sort-' + item.id + '-mat" onclick="pickSort(' + item.id + ', \'mat\')">Материальная</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-graph" onclick="pickSort(' + item.id + ', \'graph\')">Графовая</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-tab" onclick="pickSort(' + item.id + ', \'tab\')">Табличная</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-math" onclick="pickSort(' + item.id + ', \'math\')">Математическая</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      ['mat', 'graph', 'tab', 'math'].forEach(function(k) {
+        document.getElementById('sort-' + id + '-' + k).classList.toggle('picked', val === k);
+      });
+    }
+
+    function checkSortTask() {
+      var fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите тип модели для всех 6 примеров.";
+        return;
+      }
+      var correct = 0;
+      sortItemsData.forEach(function(item) {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Все 6 моделей классифицированы верно (6 из 6). Допуск 1 пройден!";
+        warmupSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно определено " + correct + " из 6. Подсказка: физическая копия — материальная; схемы связей и деревья — графовые; формулы — математические.";
+      }
+    }
+
+    // Stage 2 — Warmup 2: Stages of Computer Modeling
+    const seqStepsCorrect = [
+      "1. Постановка задачи и выделение существенных свойств объекта",
+      "2. Формализация (создание математической, графовой или табличной модели)",
+      "3. Разработка алгоритма и компьютерной модели (программа или ЭТ)",
+      "4. Проведение компьютерного эксперимента и тестирование модели",
+      "5. Анализ результатов, оценка адекватности и при необходимости корректировка модели"
+    ];
+    const seqShuffled = [
+      seqStepsCorrect[2],
+      seqStepsCorrect[0],
+      seqStepsCorrect[4],
+      seqStepsCorrect[1],
+      seqStepsCorrect[3]
+    ];
+    let selectedSeq = [];
+
+    function renderSeqTask() {
+      var pool = document.getElementById('seqPool');
+      pool.innerHTML = seqShuffled.map(function(text, idx) {
+        var cleanText = text.replace(/^\d+\.\s*/, '');
+        var already = (selectedSeq.indexOf(text) !== -1);
+        return '<button class="seq-btn" ' + (already ? 'disabled' : '') + ' onclick="chooseSeqStep(' + idx + ')">' + cleanText + '</button>';
+      }).join('');
+
+      var res = document.getElementById('seqResult');
+      if (selectedSeq.length === 0) {
+        res.innerHTML = '<p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одного этапа. Нажмите на первый шаг выше.</p>';
+      } else {
+        res.innerHTML = selectedSeq.map(function(text, i) {
+          var cleanText = text.replace(/^\d+\.\s*/, '');
+          return '<div class="seq-selected-item">Этап ' + (i + 1) + ': ' + cleanText + '</div>';
+        }).join('');
+      }
+    }
+
+    function chooseSeqStep(shuffledIdx) {
+      var item = seqShuffled[shuffledIdx];
+      if (selectedSeq.indexOf(item) === -1) {
+        selectedSeq.push(item);
+        renderSeqTask();
+      }
+    }
+
+    function resetSeqTask() {
+      selectedSeq = [];
+      document.getElementById('seqFeedback').className = "feedback-box";
+      renderSeqTask();
+    }
+
+    function checkSeqTask() {
+      var fb = document.getElementById('seqFeedback');
+      if (selectedSeq.length < seqStepsCorrect.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите все 5 этапов компьютерного моделирования по порядку.";
+        return;
+      }
+      var isOk = selectedSeq.every(function(val, i) { return val === seqStepsCorrect[i]; });
+      if (isOk) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! Все 5 этапов компьютерного моделирования выстроены верно. Допуск 2 пройден!";
+        warmupSolved[1] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Порядок пока неточный. Начните с постановки задачи, затем формализация, компьютерная реализация, эксперимент и финальный анализ адекватности.";
+      }
+    }
+
+    // Stage 3: Control Work Part 1 (Tasks 1-5)
+    const part1Questions = [
+      {
+        idx: 0,
+        tag: "Задание 1 &bull; Понятие формализации",
+        type: "single",
+        q: "Что в теории информационного моделирования называют формализацией?",
+        options: [
+          "Изготовление уменьшенной физической копии объекта из пластика или дерева",
+          "Процесс замены реального объекта его описанием на формальном языке (формулами, таблицами, графами, алгоритмами)",
+          "Автоматическое исправление орфографических ошибок в текстовом документе",
+          "Любой произвольный рисунок объекта без соблюдения масштаба и связей"
+        ],
+        answer: 1,
+        explain: "Формализация — это перевод описания объекта-оригинала на строгий формальный язык (математический, табличный, графовый, программный)."
+      },
+      {
+        idx: 1,
+        tag: "Задание 2 &bull; Классификация моделей",
+        type: "single",
+        q: "Какая из перечисленных моделей является ДИНАМИЧЕСКОЙ информационной моделью?",
+        options: [
+          "Географическая карта рельефа местности",
+          "Химическая формула молекулы воды H₂O",
+          "Система дифференциальных уравнений, описывающая изменение численности хищников и жертв с течением времени",
+          "Схема расположения кабинетов на первом этаже школы"
+        ],
+        answer: 2,
+        explain: "Динамическая модель описывает процессы изменения состояния объекта во времени (модель «хищник–жертва»), остальные модели статичны."
+      },
+      {
+        idx: 2,
+        tag: "Задание 3 &bull; Свойства моделей и этапы (2 ответа)",
+        type: "multi",
+        q: "Выберите ДВА верных утверждения об информационных моделях и их свойствах:",
+        options: [
+          "Для одного и того же реального объекта можно построить несколько разных моделей в зависимости от цели исследования",
+          "Любая информационная модель обязана включать абсолютно все свойства объекта-оригинала без исключения",
+          "Адекватность модели проверяется сопоставлением результатов компьютерного эксперимента с реальными наблюдениями",
+          "Неадекватную модель невозможно скорректировать — необходимо полностью отказаться от исследования"
+        ],
+        answers: [0, 2],
+        explain: "Модель отражает только существенные для цели свойства (поэтому моделей у объекта может быть много), а её адекватность проверяют сопоставлением с реальностью."
+      },
+      {
+        idx: 3,
+        tag: "Задание 4 &bull; Реляционные базы данных",
+        type: "single",
+        q: "Какое обязательное требование предъявляется к первичному ключу (ключевому полю) таблицы реляционной базы данных?",
+        options: [
+          "Оно всегда должно содержать только текстовые фамилии",
+          "Значения в ключевом поле должны однозначно идентифицировать каждую запись (не повторяться и не быть пустыми)",
+          "В каждой таблице должно быть не менее трёх первичных ключей",
+          "Ключевое поле обязательно должно находиться в самом последнем столбце таблицы"
+        ],
+        answer: 1,
+        explain: "Первичный ключ гарантирует уникальность каждой записи (строки) и не допускает пустых значений (NULL)."
+      },
+      {
+        idx: 4,
+        tag: "Задание 5 &bull; Дерево префиксных кодов (ЕГЭ № 4)",
+        type: "single",
+        q: "Для кодирования 5 букв используется двоичное дерево, удовлетворяющее прямому условию Фано. Заняты коды: А = 00, Б = 010, В = 10, Г = 11. Какое кратчайшее кодовое слово можно назначить пятой букве Д?",
+        options: [
+          "01",
+          "011",
+          "100",
+          "001"
+        ],
+        answer: 1,
+        explain: "Узлы 00, 10, 11 и 010 заняты. Ветвь 01 нельзя взять целиком (она — префикс для Б=010), а её правый лист 011 свободен — это единственный кратчайший код длины 3."
+      }
+    ];
+
+    // Part 2 answers & explanations (Tasks 6-10)
+    const part2Answers = [
+      {
+        idx: 5,
+        valid: ["17"],
+        explain: "По степеням: Б=П6 (deg 4); Е=П3 (единственная не связана с П6); соседи Е — В=П1 (deg 2) и Д=П5 (deg 3); оставшиеся Г=П2 (deg 3) и А=П4 (deg 2). Кратчайший путь: А(П4)→Г(П2)→Д(П5)→Е(П3) = 4 + 10 + 3 = 17 км (путь А→Б→Д→Е длиннее: 7 + 8 + 3 = 18 км)."
+      },
+      {
+        idx: 6,
+        valid: ["10"],
+        explain: "Исключаем вершину Д (K(Д)=0). Считаем пути А→Е: K(А)=1, K(Б)=1, K(Г)=1, K(В)=1+1=2, K(Ж)=K(В)+K(Г)=2+1=3, K(Е)=K(В)+K(Ж)=2+3=5. Считаем пути Е→И без Д: Е→И (1) и Е→З→И (1), итого 2 пути. Произведение: 5 × 2 = 10."
+      },
+      {
+        idx: 7,
+        valid: ["179"],
+        explain: "Ученики 11 класса профиля «Технический»: ID 1 (Иванов, 88 > 80 — подходит), ID 3 (Сидоров, 74 ≤ 80 — не подходит), ID 6 (Волкова, 91 > 80 — подходит). ID 2 и 5 — 10 класс, ID 4 — Соц.-экон. Сумма: 88 + 91 = 179."
+      },
+      {
+        idx: 8,
+        valid: ["54"],
+        explain: "Абсолютная ссылка $A$1 не меняется (=10), а B1 сдвигается по строкам: C1 = 10 + 4·2 = 18; C2 = 10 + 6·2 = 22; C3 = 10 + 2·2 = 14. Итого D1 = 18 + 22 + 14 = 54."
+      },
+      {
+        idx: 9,
+        valid: ["13"],
+        explain: "Обратная индукция (победа ≥ 31): В1 = 16..30 (ходом ×2). П1 = 15 (ходы ведут в 16 [В1] и 30 [В1]). В2 = 14 (ход +1 ведёт в 15 [П1]). П2 = 13 (ход +1 ведёт в 14 [В2], ход ×2 — в 26 [В1]). Ответ: 13."
+      }
+    ];
+
+    function renderPart1() {
+      var container = document.getElementById('part1Container');
+      container.innerHTML = part1Questions.map(function(item) {
+        var inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="radio" name="cw_' + item.idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="checkbox" name="cw_' + item.idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        }
+        return '<div class="cw-task" id="cw_block_' + item.idx + '">' +
+          '<div class="cw-task-header">' +
+            '<span class="task-tag">' + item.tag + '</span>' +
+            '<span class="task-tag">1 балл</span>' +
+          '</div>' +
+          '<h4>' + item.q + '</h4>' +
+          inputsHtml +
+          '<div class="q-explain" id="cw_exp_' + item.idx + '"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function gradeControlWork() {
+      var results = [];
+      var score = 0;
+
+      // Grade Part 1 (Tasks 1-5)
+      part1Questions.forEach(function(item) {
+        var expEl = document.getElementById('cw_exp_' + item.idx);
+        var isCorrect = false;
+
+        if (item.type === "single") {
+          var checked = document.querySelector('input[name="cw_' + item.idx + '"]:checked');
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          var checkedNodes = Array.prototype.slice.call(document.querySelectorAll('input[name="cw_' + item.idx + '"]:checked'));
+          var vals = checkedNodes.map(function(n) { return Number(n.value); }).sort(function(a, b) { return a - b; });
+          var expected = item.answers.slice().sort(function(a, b) { return a - b; });
+          if (vals.length === expected.length && vals.every(function(v, i) { return v === expected[i]; })) {
+            isCorrect = true;
+          }
+        }
+
+        results.push(isCorrect);
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно (+1 балл)!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка (0 баллов).</strong> " + item.explain;
+        }
+      });
+
+      // Grade Part 2 (Tasks 6-10)
+      part2Answers.forEach(function(item) {
+        var expEl = document.getElementById('cw_exp_' + item.idx);
+        var raw = (document.getElementById('cw_num_' + item.idx).value || "").trim().toLowerCase();
+        var isCorrect = (item.valid.indexOf(raw) !== -1);
+
+        results.push(isCorrect);
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно (+1 балл)!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка (0 баллов).</strong> " + item.explain;
+        }
+      });
+
+      var total = 10;
+      var pct = Math.round((score / total) * 100);
+      var gradeText = "";
+      var gradeClass = "";
+
+      if (score >= 9) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (score >= 7) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (score >= 5) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Неудовлетворительно)";
+        gradeClass = "grade-2";
+      }
+
+      var sName = document.getElementById('studentName').value.trim();
+      var sClass = document.getElementById('studentClass').value.trim() || "11 класс";
+      var warmupCount = warmupSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resWarmupStatus').textContent = warmupCount + " из 2 тренажёров выполнено";
+      document.getElementById('resScoreText').textContent = score + " из " + total + " баллов (" + pct + "%)";
+
+      var protoHtml = results.map(function(ok, i) {
+        return '<div class="proto-cell ' + (ok ? 'proto-ok' : 'proto-err') + '">№ ' + (i + 1) + ': ' + (ok ? '&#10004;' : '&#10006;') + '</div>';
+      }).join('');
+      document.getElementById('protocolGrid').innerHTML = protoHtml;
+
+      var badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      var resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetControlWork() {
+      renderPart1();
+      for (var i = 5; i <= 9; i++) {
+        document.getElementById('cw_num_' + i).value = "";
+        document.getElementById('cw_exp_' + i).className = "q-explain";
+      }
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    renderSortTask();
+    renderSeqTask();
+    renderPart1();
+  </script>
+</body>
+</html>
